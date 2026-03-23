@@ -3,35 +3,30 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>FAH !</title>
+  <title>FAH</title>
   <style>
-    body {
-      margin:0;
-      background:#000;
-      color:#fff;
-      font-family:sans-serif;
-      text-align:center;
-      padding-top:20vh;
-    }
+    body { margin:0; background:#000; text-align:center; padding:20px; }
+    img { max-width:100%; cursor:pointer; }
   </style>
 </head>
 <body>
-  <audio autoplay loop controls playsinline>
+  
+  <img src="https://i.scdn.co/image/ab67616d00001e0213e996514d92b868b48b7786" alt="FAH" onclick="playSound()">
+  
+  <audio id="mySound" loop>
     <source src="https://files.catbox.moe/fmk3nl.mp3" type="audio/mpeg">
   </audio>
 
   <script>
-    const audio = document.querySelector('audio');
-    audio.volume = 1.0;
-
-    // Petite tentative pour forcer le play si bloqué au chargement
-    audio.play().catch(error => {
-      console.log("Autoplay bloqué :", error);
-      // Sur mobile, souvent besoin d'une interaction → on peut écouter un touchstart
-      document.body.addEventListener('touchstart', () => {
+    function playSound() {
+      const audio = document.getElementById('mySound');
+      audio.volume = 1.0;
+      if (audio.paused) {
         audio.play();
-      }, { once: true });
-    });
+      } else {
+        audio.pause(); // option : toggle
+      }
+    }
   </script>
 </body>
 </html>
